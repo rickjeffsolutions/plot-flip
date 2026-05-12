@@ -1,0 +1,112 @@
+# plot-flip .gitignore
+# started this file at god knows what time, ignore me
+
+# deps — obvious
+node_modules/
+.pnp
+.pnp.js
+
+# build artifacts
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+*.tsbuildinfo
+
+# env files — DO NOT COMMIT THESE, Fatima I swear to god
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+secrets.json
+config/secrets.yml
+# ugh почему люди до сих пор коммитят .env файлы
+
+# actual secret files I've accidentally made
+stripe_keys.txt
+aws_creds.backup
+api_keys_DO_NOT_COMMIT.txt
+# TODO: audit history for the above, see JIRA-3847
+
+# test stuff
+coverage/
+.nyc_output/
+*.lcov
+/test-results/
+/playwright-report/
+
+# logs (so many logs)
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pids/
+*.pid
+
+# OS garbage
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Desktop.ini
+# 为什么 Mac 非要到处乱放这些文件
+
+# editor stuff
+.idea/
+*.iml
+.vscode/
+# actually keep launch.json, Rodrigo uses it
+!.vscode/launch.json
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# certificates (real ones ended up here once, never again, CR-2291)
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+
+# databases we somehow keep checking in
+*.sqlite
+*.sqlite3
+*.db
+# local postgres dumps from when Marcus was debugging prod — not again
+*.dump
+*.sql.gz
+
+# terraform/infra secrets
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+# tfvars might have real secrets, just blanket ignore
+*.tfvars
+
+# misc build junk
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# plot-flip specific — graves data exports, never goes in git
+exports/
+plot_data_raw/
+cemetery_scrape_results/
+# TODO ask Devon if the parcels/ folder should stay out too, blocked since April 3
+
+# temp files I keep making and forgetting
+tmp/
+temp/
+scratch/
+notes_personal.md
+TODO_miguel.txt
